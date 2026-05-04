@@ -9,6 +9,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.data.rest.core.config.RepositoryRestConfiguration;
 
+import com.emna.plantes.entites.Famille;
 import com.emna.plantes.entites.Role;
 import com.emna.plantes.entites.User;
 import com.emna.plantes.entites.plante;
@@ -63,7 +64,7 @@ public class PlantesApplication implements CommandLineRunner {
 		 * planteService.savePlante(new plante("Lavande", 20.0, new Date()));
 		 * planteService.savePlante(new plante("Tournesol", 10.0, new Date()));
 		 */
-		repositoryRestConfiguration.exposeIdsFor(plante.class); 
+		repositoryRestConfiguration.exposeIdsFor(plante.class,Famille.class); 
 
 	}
 

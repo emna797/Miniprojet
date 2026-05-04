@@ -1,6 +1,7 @@
 package com.emna.plantes.entites;
 
 import java.util.Date;
+import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -9,6 +10,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.Max;
@@ -33,6 +36,19 @@ public class plante {
     private Date dateAjout;
     @ManyToOne
     private Famille famille;
+    /*@OneToOne 
+    private Image image;*/
+    
+    @OneToMany (mappedBy = "plantee") 
+    private List<Image> images; 
+    
+    private String imagePath; 
+    /*public Image getImage() { 
+    	return image; 
+    	} 
+    	public void setImage(Image image) { 
+    	this.image = image; 
+    	}*/
     
 	public plante() {
 		super();
@@ -82,6 +98,22 @@ public class plante {
 
 	public void setFamille(Famille famille) {
 		this.famille = famille;
+	}
+
+	public List<Image> getImages() {
+		return images;
+	}
+
+	public void setImages(List<Image> images) {
+		this.images = images;
+	}
+
+	public String getImagePath() {
+		return imagePath;
+	}
+
+	public void setImagePath(String imagePath) {
+		this.imagePath = imagePath;
 	}
 	
     

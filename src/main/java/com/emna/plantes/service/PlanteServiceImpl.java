@@ -1,5 +1,8 @@
 package com.emna.plantes.service;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,8 +11,10 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import com.emna.plantes.entites.Famille;
+import com.emna.plantes.entites.Image;
 import com.emna.plantes.entites.plante;
 import com.emna.plantes.repos.FamilleRepository;
+import com.emna.plantes.repos.ImageRepository;
 import com.emna.plantes.repos.PlanteRepository;
 @Service
 public class PlanteServiceImpl implements PlanteService{
@@ -18,25 +23,45 @@ public class PlanteServiceImpl implements PlanteService{
 	PlanteRepository planteRepository;
 	@Autowired 
 	FamilleRepository familleRepository; 
+	@Autowired
+	ImageRepository imageRepository;
 	@Override
 	public plante savePlante(plante p) {
+
 		return planteRepository.save(p);
 	}
 
+	/*
+	 * @Override public plante updatePlante(plante p) { return
+	 * planteRepository.save(p); }
+	 */
 	@Override
 	public plante updatePlante(plante p) {
-		return planteRepository.save(p);
+		//Long oldProdImageId = this.getPlante(p.getIdPlante()).getImage().getIdImage();
+		//Long newProdImageId = p.getImage().getIdImage();
+		plante prodUpdated = planteRepository.save(p);
+		//if (oldProdImageId != newProdImageId) // si l'image a été modifiée
+			//imageRepository.deleteById(oldProdImageId);
+		return prodUpdated;
 	}
 
 	@Override
 	public void deletePlante(plante p) {
 		planteRepository.delete(p);
-		
+
 	}
 
 	@Override
 	public void deletePlanteById(Long id) {
-		planteRepository.deleteById(id);
+		 plante p = getPlante(id); 
+		//suuprimer l'image avant de supprimer le produit
+		 try { 
+			 Files.delete(Paths.get(System.getProperty("user.home")+"/images/"+p.getImagePath())); 
+			 } catch (IOException e) { 
+			 e.printStackTrace(); 
+			 }  
+		 planteRepository.deleteById(id);
+		
 		
 	}
 
