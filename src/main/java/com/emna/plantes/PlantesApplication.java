@@ -3,10 +3,12 @@ package com.emna.plantes;
 import java.util.Date;
 
 
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
 import org.springframework.data.rest.core.config.RepositoryRestConfiguration;
 
 import com.emna.plantes.entites.Famille;
@@ -21,8 +23,8 @@ import jakarta.annotation.PostConstruct;
 @SpringBootApplication
 public class PlantesApplication implements CommandLineRunner {
 
-	@Autowired
-	PlanteService planteService;
+	/*@Autowired
+	PlanteService planteService;*/
 	/*@Autowired
 	PasswordEncoder passwordEncoder;*/
 	@Autowired
@@ -67,5 +69,6 @@ public class PlantesApplication implements CommandLineRunner {
 		repositoryRestConfiguration.exposeIdsFor(plante.class,Famille.class); 
 
 	}
+	
 
 }
